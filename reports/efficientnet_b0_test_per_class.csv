@@ -1,0 +1,103 @@
+class,uk,n,accuracy,most_confused_with,times
+petunia,петунія (petunia),238,0.483,hibiscus,36
+sweet william,гвоздика турецька (sweet william),65,0.662,pincushion flower,5
+sweet pea,запашний горошок (sweet pea),36,0.667,cyclamen,3
+primula,первоцвіт (primula),73,0.685,wallflower,7
+snapdragon,левиний зів (snapdragon),67,0.687,sweet pea,7
+sword lily,гладіолус (sword lily),110,0.700,bearded iris,4
+canterbury bells,дзвоники середні (canterbury bells),20,0.700,monkshood,4
+hibiscus,гібіскус (hibiscus),111,0.748,watercress,5
+corn poppy,мак дикий (corn poppy),21,0.762,rose,1
+columbine,аквілегія (орлики) (columbine),66,0.773,lenten rose,3
+camellia,камелія (camellia),71,0.775,mallow,9
+garden phlox,флокс волотистий (garden phlox),25,0.800,sweet william,2
+canna lily,канна (canna lily),62,0.806,wallflower,4
+rose,троянда (rose),151,0.808,cyclamen,16
+siam tulip,куркума (сіамський тюльпан) (siam tulip),21,0.810,lotus,2
+balloon flower,платикодон (balloon flower),29,0.828,columbine,2
+mexican petunia,руелія (mexican petunia),62,0.839,balloon flower,4
+peruvian lily,альстромерія (peruvian lily),62,0.839,king protea,2
+carnation,гвоздика садова (carnation),32,0.844,peruvian lily,1
+mallow,мальва (mallow),46,0.848,camellia,3
+ruby-lipped cattleya,каттлея (ruby-lipped cattleya),55,0.855,sweet pea,4
+azalea,азалія (azalea),76,0.855,thorn apple,2
+globe-flower,купальниця (globe-flower),21,0.857,buttercup,3
+fritillary,рябчик (fritillary),71,0.859,giant white arum lily,3
+english marigold,календула (нагідки) (english marigold),45,0.867,barbeton daisy,4
+bearded iris,ірис бородатий (bearded iris),34,0.882,sweet pea,2
+magnolia,магнолія (magnolia),43,0.884,lotus,2
+monkshood,аконіт (monkshood),26,0.885,grape hyacinth,1
+ball moss,тиландсія (ball moss),26,0.885,purple coneflower,1
+californian poppy,ешольція (californian poppy),82,0.890,silverbush,4
+cyclamen,цикламен (cyclamen),134,0.896,lotus,7
+fire lily,глоріоза (fire lily),20,0.900,gazania,1
+pelargonium,пеларгонія (pelargonium),51,0.902,bougainvillea,3
+lotus,лотос (lotus),117,0.906,columbine,3
+water lily,латаття (німфея) (water lily),174,0.914,lotus,7
+japanese anemone,анемона японська (japanese anemone),35,0.914,lenten rose,2
+lenten rose,морозник (lenten rose),47,0.915,peruvian lily,1
+morning glory,іпомея (morning glory),87,0.920,stemless gentian,2
+watercress,жеруха лікарська (watercress),164,0.921,pink primrose,2
+hippeastrum,гіпеаструм (hippeastrum),56,0.929,hibiscus,3
+barbeton daisy,гербера (barbeton daisy),107,0.944,osteospermum,2
+bougainvillea,бугенвілея (bougainvillea),108,0.944,poinsettia,2
+giant white arum lily,кала (калла) біла (giant white arum lily),36,0.944,thorn apple,2
+common dandelion,кульбаба лікарська (common dandelion),72,0.944,colt's foot,4
+trumpet creeper,кампсис (trumpet creeper),38,0.947,bird of paradise,1
+pincushion flower,скабіоза (pincushion flower),39,0.949,great masterwort,2
+desert-rose,аденіум (desert-rose),43,0.953,peruvian lily,1
+bromelia,бромелія (bromelia),43,0.953,gazania,1
+spring crocus,крокус весняний (spring crocus),22,0.955,camellia,1
+clematis,клематис (ломиніс) (clematis),92,0.957,balloon flower,3
+bee balm,монарда (bee balm),46,0.957,cape flower,1
+gaura,гаура (gaura),47,0.957,cape flower,1
+love in the mist,чорнушка дамаська (love in the mist),26,0.962,clematis,1
+king protea,протея королівська (king protea),29,0.966,artichoke,1
+purple coneflower,ехінацея пурпурова (purple coneflower),65,0.969,tiger lily,1
+passion flower,пасифлора (passion flower),231,0.970,toad lily,2
+colt's foot,мати-й-мачуха (colt's foot),67,0.970,peruvian lily,1
+wallflower,жовтушник (хейрантус) (wallflower),176,0.972,globe-flower,2
+hard-leaved pocket orchid,орхідея пафіопедилум (hard-leaved pocket orchid),40,0.975,wild pansy,1
+foxglove,наперстянка (foxglove),142,0.979,garden phlox,1
+thorn apple,дурман (thorn apple),100,0.980,giant white arum lily,2
+buttercup,жовтець (buttercup),51,0.980,globe-flower,1
+artichoke,артишок (artichoke),58,0.983,spear thistle,1
+geranium,герань (geranium),94,0.989,wallflower,1
+frangipani,плюмерія (frangipani),146,0.993,rose,1
+black-eyed susan,рудбекія (black-eyed susan),34,1.000,,0
+cautleya spicata,каутлея колосиста (cautleya spicata),30,1.000,,0
+pink-yellow dahlia?,жоржина рожево-жовта (pink-yellow dahlia?),89,1.000,,0
+silverbush,берізка срібляста (silverbush),32,1.000,,0
+oxeye daisy,королиця (нівяник) (oxeye daisy),29,1.000,,0
+sunflower,соняшник (sunflower),41,1.000,,0
+bishop of llandaff,жоржина «Бішоп оф Лландафф» (bishop of llandaff),89,1.000,,0
+wild pansy,фіалка триколірна (братки) (wild pansy),65,1.000,,0
+great masterwort,астранція велика (great masterwort),36,1.000,,0
+mexican aster,космея (mexican aster),20,1.000,,0
+alpine sea holly,миколайчики альпійські (alpine sea holly),23,1.000,,0
+orange dahlia,жоржина помаранчева (orange dahlia),47,1.000,,0
+daffodil,нарцис (daffodil),39,1.000,,0
+bolero deep blue,«Болеро Діп Блю» (bolero deep blue),20,1.000,,0
+marigold,чорнобривці (marigold),47,1.000,,0
+cape flower,неріне (cape flower),88,1.000,,0
+spear thistle,будяк звичайний (spear thistle),28,1.000,,0
+globe thistle,ехінопс (головатень) (globe thistle),25,1.000,,0
+bird of paradise,стреліція (bird of paradise),65,1.000,,0
+red ginger,альпінія пурпурова (red ginger),22,1.000,,0
+pink primrose,енотера рожева (pink primrose),20,1.000,,0
+moon orchid,фаленопсис (moon orchid),20,1.000,,0
+tiger lily,лілія тигрова (tiger lily),25,1.000,,0
+yellow iris,ірис жовтий (yellow iris),29,1.000,,0
+stemless gentian,тирлич безстебловий (stemless gentian),46,1.000,,0
+grape hyacinth,мускарі (grape hyacinth),21,1.000,,0
+prince of wales feathers,амарант (prince of wales feathers),20,1.000,,0
+poinsettia,пуансетія (poinsettia),73,1.000,,0
+toad lily,трициртис (toad lily),21,1.000,,0
+anthurium,антуріум (anthurium),85,1.000,,0
+gazania,газанія (gazania),58,1.000,,0
+tree mallow,лаватера (tree mallow),38,1.000,,0
+tree poppy,ромнея (деревний мак) (tree poppy),42,1.000,,0
+windflower,анемона (вітряниця) (windflower),34,1.000,,0
+osteospermum,остеоспермум (osteospermum),41,1.000,,0
+blanket flower,гайлардія (blanket flower),29,1.000,,0
+blackberry lily,беламканда (blackberry lily),28,1.000,,0

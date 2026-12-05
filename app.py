@@ -1,18 +1,22 @@
-"""Вебзастосунок: python app.py [шлях до моделі]"""
-import sys
+"""Вебзастосунок: python app.py [шлях до моделі] [--threshold 0.5]
+
+Поріг «Не впевнений» підбирає threshold.py.
+"""
+import argparse
 
 import gradio as gr
 import torch
 
-from model import build, eval_tf
+from model import eval_tf, load_checkpoint
+from names_uk import label
 
-THRESHOLD = 0.5  # підберіть на валідаційних і сторонніх фото
+ap = argparse.ArgumentParser()
+ap.add_argument("checkpoint", nargs="?", default="checkpoints/efficientnet_b0.pt")
+ap.add_argument("--threshold", type=float, default=0.5)
+args = ap.parse_args()
 
-path = sys.argv[1] if len(sys.argv) > 1 else "checkpoints/efficientnet_b0.pt"
-ckpt = torch.load(path, map_location="cpu")
-net, _ = build(ckpt["arch"], pretrained=False)
-net.load_state_dict(ckpt["state"])
-net.eval()
+net, ckpt = load_checkpoint(args.checkpoint)
+names = [label(c) for c in ckpt["classes"]]
 
 
 def predict(image):
@@ -21,8 +25,9 @@ def predict(image):
     with torch.no_grad():
         probs = net(eval_tf(image.convert("RGB"))[None]).softmax(1)[0]
     top = probs.topk(3)
-    result = {ckpt["classes"][i]: float(p) for p, i in zip(top.values, top.indices.tolist())}
-    note = "" if top.values[0] >= THRESHOLD else "Не впевнений. Спробуйте чіткіше фото квітки зблизька."
+    result = {names[i]: float(p) for p, i in zip(top.values, top.indices.tolist())}
+    note = ("" if top.values[0] >= args.threshold
+            else "Не впевнений. Спробуйте чіткіше фото квітки зблизька.")
     return result, note
 
 

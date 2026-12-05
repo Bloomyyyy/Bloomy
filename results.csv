@@ -1,6 +1,6 @@
-arch,top1,top5,macro_f1,size_mb,cpu_ms
-efficientnet_b0,0.9034,0.9699,0.9025,16.9,51.8
-mobilenet_v3_large,0.8954,0.9691,0.8911,17.5,20.3
-resnet50,0.9146,0.9738,0.9094,95.2,147.8
-convnext_tiny,0.9471,0.9885,0.9438,111.7,115.3
-simple_cnn,0.4160,0.6839,0.3900,1.7,40.9
+arch,aug,backbone,split,val_top1,top1,top5,macro_f1,size_mb,cpu_ms
+efficientnet_b0,basic,finetune,official,,0.9034,0.9699,0.9025,16.9,51.8
+mobilenet_v3_large,basic,finetune,official,,0.8954,0.9691,0.8911,17.5,20.3
+resnet50,basic,finetune,official,,0.9146,0.9738,0.9094,95.2,147.8
+convnext_tiny,basic,finetune,official,,0.9471,0.9885,0.9438,111.7,115.3
+simple_cnn,basic,scratch,official,,0.4160,0.6839,0.3900,1.7,40.9

@@ -3,3 +3,4 @@ __pycache__/
 .gradio/
 checkpoints/*.pt
 !checkpoints/efficientnet_b0.pt
+.venv/

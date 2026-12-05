@@ -1,4 +1,5 @@
 """Архітектури та спільна підготовка зображень."""
+import torch
 from torch import nn
 from torchvision import models, transforms
 
@@ -21,6 +22,18 @@ train_tf = transforms.Compose([
     transforms.ToTensor(),
     transforms.Normalize(MEAN, STD),
 ])
+
+strong_tf = transforms.Compose([
+    transforms.RandomResizedCrop(224, scale=(0.3, 1.0)),
+    transforms.RandomHorizontalFlip(),
+    transforms.TrivialAugmentWide(),
+    transforms.ToTensor(),
+    transforms.Normalize(MEAN, STD),
+    transforms.RandomErasing(p=0.25),
+])
+
+# --aug у train.py: без аугментації, базова (як у перших запусках), посилена
+TRAIN_TFS = {"none": eval_tf, "basic": train_tf, "strong": strong_tf}
 
 
 def simple_cnn():
@@ -45,3 +58,20 @@ def build(arch, pretrained=True):
     head = nn.Linear(net.classifier[-1].in_features, NUM_CLASSES)
     net.classifier[-1] = head
     return net, head
+
+
+def load_checkpoint(path):
+    """Повертає (модель у режимі eval на CPU, словник чекпойнта)."""
+    ckpt = torch.load(path, map_location="cpu")
+    net, _ = build(ckpt["arch"], pretrained=False)
+    net.load_state_dict(ckpt["state"])
+    return net.eval(), ckpt
+
+
+def cam_layer(net, arch):
+    """Останній згортковий блок, з якого Grad-CAM бере карти ознак."""
+    if arch == "simple_cnn":
+        return net[15]  # MaxPool останнього блоку (перед AdaptiveAvgPool)
+    if arch == "resnet50":
+        return net.layer4
+    return net.features[-1]

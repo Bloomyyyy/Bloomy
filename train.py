@@ -1,4 +1,11 @@
-"""Навчання: python train.py --arch efficientnet_b0"""
+"""Навчання: python train.py --arch efficientnet_b0
+
+Експерименти:
+    --aug none|basic|strong   без аугментації / базова / посилена
+    --freeze                  основа заморожена всі епохи (навчається лише голова)
+    --split resplit           більше навчальних даних (див. data.py)
+Чекпойнт: checkpoints/<arch>.pt для типових налаштувань, інакше checkpoints/<arch>-<опції>.pt.
+"""
 import argparse
 import csv
 import os
@@ -8,9 +15,12 @@ import torch
 from sklearn.metrics import f1_score
 from torch import nn
 from torch.utils.data import DataLoader
-from torchvision.datasets import Flowers102
 
-from model import ARCHS, build, eval_tf, train_tf
+from data import class_names, dataset
+from model import ARCHS, TRAIN_TFS, build, eval_tf
+
+FIELDS = ["arch", "aug", "backbone", "split", "val_top1",
+          "top1", "top5", "macro_f1", "size_mb", "cpu_ms"]
 
 
 def evaluate(net, loader, device):
@@ -33,27 +43,38 @@ def main():
     ap.add_argument("--epochs", type=int, default=30)
     ap.add_argument("--head-epochs", type=int, default=5, help="епохи з замороженою основою")
     ap.add_argument("--batch", type=int, default=32)
+    ap.add_argument("--aug", choices=list(TRAIN_TFS), default="basic")
+    ap.add_argument("--freeze", action="store_true", help="не розморожувати основу")
+    ap.add_argument("--split", choices=["official", "resplit"], default="official")
     args = ap.parse_args()
+    scratch = args.arch == "simple_cnn"
+    if args.freeze and scratch:
+        ap.error("--freeze не має сенсу для simple_cnn: її вчимо з нуля")
 
     torch.manual_seed(42)
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
     def loader(split, tf, shuffle=False):
-        ds = Flowers102("data", split=split, transform=tf, download=True)
+        ds = dataset(split, tf, args.split)
         return ds, DataLoader(ds, args.batch, shuffle=shuffle, num_workers=2)
 
-    train_ds, train_dl = loader("train", train_tf, shuffle=True)
+    train_ds, train_dl = loader("train", TRAIN_TFS[args.aug], shuffle=True)
     _, val_dl = loader("val", eval_tf)
     _, test_dl = loader("test", eval_tf)
-    classes = getattr(train_ds, "classes", None) or [f"class {i}" for i in range(102)]
+    classes = class_names()
+    print(f"train {len(train_ds)}, val {len(val_dl.dataset)}, test {len(test_dl.dataset)}")
 
     net, head = build(args.arch)
     net.to(device)
     loss_fn = nn.CrossEntropyLoss(label_smoothing=0.1)
-    scratch = args.arch == "simple_cnn"
-    warmup = 0 if scratch else args.head_epochs
+    warmup = 0 if scratch else args.epochs if args.freeze else args.head_epochs
+    backbone = "scratch" if scratch else "frozen" if args.freeze else "finetune"
+    options = [o for o, default in ((args.aug, "basic"), (backbone, "finetune"),
+                                    (args.split, "official")) if o != default and o != "scratch"]
     os.makedirs("checkpoints", exist_ok=True)
-    path = f"checkpoints/{args.arch}.pt"
+    path = f"checkpoints/{'-'.join([args.arch] + options)}.pt"
+    meta = {"arch": args.arch, "classes": classes, "aug": args.aug,
+            "backbone": backbone, "split": args.split}
     best = -1.0
 
     for epoch in range(args.epochs):
@@ -90,7 +111,7 @@ def main():
         print(f"епоха {epoch + 1}: loss {total / len(train_ds):.3f}, val {val_acc:.3f}")
         if val_acc > best:
             best = val_acc
-            torch.save({"arch": args.arch, "classes": classes, "state": net.state_dict()}, path)
+            torch.save({**meta, "val_top1": val_acc, "state": net.state_dict()}, path)
 
     # Тест рахуємо один раз, на найкращій за валідацією моделі
     net.load_state_dict(torch.load(path, map_location=device)["state"])
@@ -110,9 +131,10 @@ def main():
     with open("results.csv", "a", newline="") as f:
         w = csv.writer(f)
         if new:
-            w.writerow(["arch", "top1", "top5", "macro_f1", "size_mb", "cpu_ms"])
-        w.writerow([args.arch, f"{top1:.4f}", f"{top5:.4f}", f"{f1:.4f}", f"{size:.1f}", f"{ms:.1f}"])
-    print(f"тест: top1 {top1:.3f}, top5 {top5:.3f}, F1 {f1:.3f}")
+            w.writerow(FIELDS)
+        w.writerow([args.arch, args.aug, backbone, args.split, f"{best:.4f}", f"{top1:.4f}",
+                    f"{top5:.4f}", f"{f1:.4f}", f"{size:.1f}", f"{ms:.1f}"])
+    print(f"{path}: val top1 {best:.3f}; тест: top1 {top1:.3f}, top5 {top5:.3f}, F1 {f1:.3f}")
 
 
 if __name__ == "__main__":

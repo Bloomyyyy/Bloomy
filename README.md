@@ -13,7 +13,7 @@
 
 ## Навчання (GPU T4 у Colab, зокрема через розширення Colab для VS Code)
 
-Завантажте на сервер `model.py`, `train.py`, `requirements.txt` і виконайте в ноутбуці:
+Завантажте на сервер `model.py`, `data.py`, `train.py`, `requirements.txt` і виконайте в ноутбуці:
 
     !pip install -r requirements.txt
     !python train.py --arch efficientnet_b0
